@@ -26,6 +26,10 @@ started tool still running and shows the number still running. Unsuccessful outc
 get a visible row. The frontier stays mounted without shimmer between clean
 tool completions and the next call, until a narrative beat or Run stop.
 
+In Runtime settings, a signed-out managed runtime on an online Computer
+opens the same sign-in or update dialog as Settings > Computers. Closing setup
+keeps the pending runtime selection. The command remains available offline.
+
 ## Structure
 
 - Connector authorization uses the Web completion route or, when the desktop
