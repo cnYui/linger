@@ -500,6 +500,8 @@ test("Runtime settings opens sign-in for the selected Computer and runtime witho
     const json = await response.json();
     const computer = json.items[0];
     computerId = computer.computer_id;
+    computer.platform = "win32";
+    computer.daemon_version = "0.79.0";
     computer.runtimes = [
       ...computer.runtimes.filter(
         (item: LocalComputerRecord["runtimes"][number]) =>
@@ -521,6 +523,19 @@ test("Runtime settings opens sign-in for the selected Computer and runtime witho
     if (req.method() === "POST") {
       actions.push({ path: new URL(req.url()).pathname, ...body });
     }
+    if (body?.runtime === "antigravity") {
+      await route.fulfill({
+        status: 409,
+        json: {
+          error: {
+            code: "RUNTIME_SETUP_UNSUPPORTED",
+            message: "One-click sign-in is unavailable",
+            request_id: "setup-test",
+          },
+        },
+      });
+      return;
+    }
     await route.fulfill({
       json: {
         runtime: body?.runtime ?? req.url().split("/").pop(),
@@ -534,7 +549,7 @@ test("Runtime settings opens sign-in for the selected Computer and runtime witho
   const settings = page.getByRole("dialog", { name: "Runtime settings" });
   const picker = settings.getByRole("combobox", { name: "Agent runtime" });
   for (const [runtime, app] of providers) {
-    await test.step(`Open and cancel ${app} sign-in`, async () => {
+    await test.step(`Open and dismiss ${app} sign-in`, async () => {
       await picker.click();
       await page.getByRole("option", { name: new RegExp(app) }).click();
       await expect(
@@ -544,19 +559,24 @@ test("Runtime settings opens sign-in for the selected Computer and runtime witho
         .getByRole("button", { name: "Sign in", exact: true })
         .click();
       const setup = page.getByRole("dialog", { name: `Sign in to ${app}` });
-      await expect(
-        setup.getByRole("button", { name: `Open ${app} sign-in page` }),
-      ).toBeVisible();
+      if (runtime === "antigravity") {
+        await expect(
+          setup.getByText(/^linger-computer.* runtime login antigravity$/),
+        ).toBeVisible();
+        await expect(setup).not.toContainText("Update Linger");
+      } else {
+        await expect(
+          setup.getByRole("button", { name: `Open ${app} sign-in page` }),
+        ).toBeVisible();
+      }
       await page.keyboard.press("Escape");
       await expect(setup).toHaveCount(0);
       await expect(picker).toContainText(app);
       const path = `${computers}/${computerId}/runtime-setup`;
-      await expect
-        .poll(() => actions)
-        .toEqual([
-          { path, runtime, action: "login" },
-          { path, runtime, action: "cancel" },
-        ]);
+      const expected = [{ path, runtime, action: "login" }];
+      if (runtime === "claude")
+        expected.push({ path, runtime, action: "cancel" });
+      await expect.poll(() => actions).toEqual(expected);
       actions.length = 0;
     });
   }
