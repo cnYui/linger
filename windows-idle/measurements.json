@@ -1,0 +1,139 @@
+{
+  "browser": "Chrome for Testing 159.0.8154.6 on Windows, headless, active fixture tab",
+  "route": "Linger MV3 development extension, Native Messaging and Playwright relay",
+  "first_snapshot": {
+    "reused": false,
+    "daemon_total_ms": 623,
+    "stdio_ms": 171
+  },
+  "reused_for_all_clicks": true,
+  "case_prefixes": {
+    "fast": "page.click with waitForText",
+    "guard": "page.click with existing text",
+    "normal": "page.click then page.waitFor",
+    "direct": "ui.browser.click with deferSettle as first tool, then page read and waitFor"
+  },
+  "trials": [
+    {
+      "case": "fast-immediate",
+      "idle_ms": 35061,
+      "ui_exec_ms": 673,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "preclick_read_ms": 12,
+      "click_through_outcome_ms": 656,
+      "outcome": "observed"
+    },
+    {
+      "case": "fast-delayed",
+      "idle_ms": 35066,
+      "ui_exec_ms": 443,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 4,
+      "preclick_read_ms": 9,
+      "click_through_outcome_ms": 431,
+      "outcome": "observed"
+    },
+    {
+      "case": "fast-navigation",
+      "idle_ms": 35057,
+      "ui_exec_ms": 571,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "preclick_read_ms": 260,
+      "click_through_outcome_ms": 276,
+      "outcome": "observed"
+    },
+    {
+      "case": "fast-late",
+      "idle_ms": 35063,
+      "ui_exec_ms": 639,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 4,
+      "preclick_read_ms": 59,
+      "click_through_outcome_ms": 559,
+      "outcome": "wait_timeout_then_observed"
+    },
+    {
+      "case": "guard-immediate",
+      "idle_ms": 35076,
+      "ui_exec_ms": 94,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 0,
+      "reads": 1,
+      "preclick_read_ms": 56,
+      "click_through_outcome_ms": 0,
+      "outcome": "rejected_before_dispatch"
+    },
+    {
+      "case": "normal-immediate",
+      "idle_ms": 35063,
+      "ui_exec_ms": 853,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "preclick_read_ms": 46,
+      "click_through_outcome_ms": 792,
+      "outcome": "observed"
+    },
+    {
+      "case": "normal-delayed",
+      "idle_ms": 35074,
+      "ui_exec_ms": 854,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "preclick_read_ms": 41,
+      "click_through_outcome_ms": 778,
+      "outcome": "observed"
+    },
+    {
+      "case": "normal-navigation",
+      "idle_ms": 35069,
+      "ui_exec_ms": 1087,
+      "first_tool": "browser_snapshot",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "preclick_read_ms": 70,
+      "click_through_outcome_ms": 972,
+      "outcome": "observed"
+    },
+    {
+      "case": "direct-immediate",
+      "idle_ms": 35057,
+      "ui_exec_ms": 273,
+      "first_tool": "browser_click",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "driver_click_ms": 237,
+      "through_result_ms": 250,
+      "outcome": "observed"
+    },
+    {
+      "case": "direct-delayed",
+      "idle_ms": 35059,
+      "ui_exec_ms": 577,
+      "first_tool": "browser_click",
+      "confirmed_clicks": 1,
+      "reads": 4,
+      "driver_click_ms": 234,
+      "through_result_ms": 560,
+      "outcome": "observed"
+    },
+    {
+      "case": "direct-navigation",
+      "idle_ms": 35068,
+      "ui_exec_ms": 528,
+      "first_tool": "browser_click",
+      "confirmed_clicks": 1,
+      "reads": 1,
+      "driver_click_ms": 423,
+      "through_result_ms": 467,
+      "outcome": "observed"
+    }
+  ]
+}
