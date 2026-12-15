@@ -611,6 +611,7 @@ function HarnessTile({
   const signOutButton =
     online && isReady && (app === "claude" || app === "antigravity") ? (
       <Button
+        data-voice-risk="never"
         aria-label={t(computersMessages.signOutOfApp, { app: name })}
         size="compact"
         tone="subtle"

@@ -70,12 +70,17 @@ export function RuntimeSignOutDialog({
       }}
       footer={
         <>
-          <Button disabled={signOut.isPending} onClick={onClose}>
+          <Button
+            data-voice-close
+            disabled={signOut.isPending}
+            onClick={onClose}
+          >
             {t(commonMessages.cancel)}
           </Button>
           <Button
             disabled={busy || signOut.isPending}
             loading={signOut.isPending}
+            data-voice-risk="never"
             tone="danger"
             onClick={() => signOut.mutate()}
           >
