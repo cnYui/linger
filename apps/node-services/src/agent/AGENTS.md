@@ -204,7 +204,8 @@ take precedence.
   `execute` `model_source` with `runtime: "antigravity"` go only to
   Computer 0.79.0 or later (`FIRST_RUNTIME_SETUP_COMPUTER_VERSION`), because an
   older Computer rejects unknown command kinds or runtime values and closes the
-  connection. `submit_code` OAuth codes stay inside the transient request and
+  connection. Only Claude Code and Antigravity accept the owner-only logout
+  action, without a login method or authorization code. `submit_code` OAuth codes stay inside the transient request and
   envelope and are never logged, stored, or echoed back. `runner.welcome` also
   advertises `runtime_available_version` and `antigravity_model_source` so
   Daemons can publish `available_version` on `RuntimeDiagnostic` rows and
